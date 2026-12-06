@@ -1,0 +1,16 @@
+quadrant,endpoint,n_arm1,n_arm0,events_arm1,events_arm0,hr_ow,ci_lo,ci_hi,p_value,ard_10yr_pct,nnt_10yr
+Q1: No CKD + Low PP (<60),Composite Total CVD,985,395,298,123,1.058,0.854,1.311,0.6064,1.33,NNH 75
+Q1: No CKD + Low PP (<60),Heart Failure,1176,471,298,119,1.056,0.85,1.311,0.625,1.09,NNH 92
+Q1: No CKD + Low PP (<60),Ischemic Stroke,1270,480,80,41,0.782,0.533,1.149,0.2102,-1.08,93
+Q1: No CKD + Low PP (<60),All-Cause Mortality,1301,509,591,266,0.906,0.781,1.051,0.1934,-3.62,28
+Q2: No CKD + High PP (>=60),Composite Total CVD,215,649,72,260,0.895,0.682,1.175,0.425,2.93,NNH 34
+Q2: No CKD + High PP (>=60),Heart Failure,269,764,85,251,1.03,0.797,1.331,0.8226,4.08,NNH 25
+Q2: No CKD + High PP (>=60),Ischemic Stroke,287,835,20,87,0.713,0.433,1.172,0.1817,-1.33,75
+Q2: No CKD + High PP (>=60),All-Cause Mortality,298,858,185,510,1.176,0.988,1.4,0.0676,5.35,NNH 19
+Q3: CKD (<60) + Low PP (<60),Composite Total CVD,53,23,21,12,0.871,0.459,1.652,0.6727,21.12,NNH 5
+Q3: CKD (<60) + Low PP (<60),Heart Failure,70,36,27,16,0.975,0.539,1.766,0.9338,4.45,NNH 22
+Q3: CKD (<60) + Low PP (<60),All-Cause Mortality,90,44,59,36,0.806,0.546,1.19,0.2786,2.12,NNH 47
+Q4: CKD (<60) + High PP (>=60),Composite Total CVD,22,74,10,48,0.742,0.376,1.465,0.39,2.11,NNH 47
+Q4: CKD (<60) + High PP (>=60),Heart Failure,29,92,12,43,0.996,0.525,1.892,0.9912,3.87,NNH 26
+Q4: CKD (<60) + High PP (>=60),Ischemic Stroke,37,101,5,16,0.864,0.326,2.29,0.7688,-0.15,Neutral
+Q4: CKD (<60) + High PP (>=60),All-Cause Mortality,39,111,30,92,0.96,0.626,1.474,0.8524,-5.01,20

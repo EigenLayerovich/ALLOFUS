@@ -1,0 +1,7 @@
+endpoint,n_arm1,n_arm0,events_arm1,events_arm0,hr_ow,ci_lo,ci_hi,p_ow,hr_dr_ow,p_dr_ow,hr_iptw,evalue_pt,evalue_ci,risk_arm1_10yr_pct,risk_arm0_10yr_pct,ard_10yr_pct,nnt_10yr,analysis
+Composite Total CVD,1275,1141,401,443,0.843,0.735,0.968,0.01546,0.835,0.00914,0.843,1.5,1.18,16.63,16.81,-0.18,Neutral,Primary TTE-1 (Full Active-Rx)
+Heart Failure,1544,1363,422,429,0.897,0.782,1.029,0.12115,0.87,0.04392,0.899,1.37,1.0,13.74,13.57,0.17,Neutral,Primary TTE-1 (Full Active-Rx)
+Acute MI,1429,1299,157,168,0.897,0.719,1.12,0.33722,0.924,0.45254,0.897,1.47,1.0,6.43,5.73,0.7,NNH 143,Primary TTE-1 (Full Active-Rx)
+Ischemic Stroke,1680,1454,109,152,0.643,0.5,0.827,0.00058,0.665,0.00035,0.644,2.48,1.71,3.31,4.84,-1.53,65,Primary TTE-1 (Full Active-Rx)
+All-Cause Mortality,1728,1522,865,904,0.885,0.805,0.973,0.01157,0.854,0.00101,0.883,1.4,1.16,17.87,18.8,-0.92,108,Primary TTE-1 (Full Active-Rx)
+Non-CVD Death (Specificity Check),1728,1522,600,596,0.895,0.798,1.005,0.05983,0.858,0.00793,0.894,1.37,1.0,13.32,15.0,-1.68,60,Primary TTE-1 (Full Active-Rx)

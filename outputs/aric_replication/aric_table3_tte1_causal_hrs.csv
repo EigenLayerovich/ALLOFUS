@@ -1,0 +1,6 @@
+endpoint,n_arm1,n_arm0,events,hr_overlap,ci_lo,ci_hi,p_value
+Composite Total CVD,1275,1141,844,0.843,0.735,0.968,0.0155
+Heart Failure,1544,1363,851,0.897,0.782,1.029,0.1212
+Acute MI,1429,1299,325,0.897,0.719,1.12,0.3372
+Ischemic Stroke,1680,1454,261,0.643,0.5,0.827,0.0006
+All-Cause Mortality,1728,1522,1769,0.885,0.805,0.973,0.0116

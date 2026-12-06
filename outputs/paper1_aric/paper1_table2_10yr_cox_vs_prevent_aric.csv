@@ -1,0 +1,5 @@
+endpoint_10yr,eval_n,events,prevent_auroc,long_cox_auroc,delta_auroc,prevent_cal_slope,long_cox_cal_slope,cont_nri,idi
+Composite Total CVD,4672,851,0.7103,0.7158,0.0055,0.99,1.148,-0.2,-0.0065
+Heart Failure,5240,731,0.7277,0.7621,0.0345,0.997,1.246,0.023,0.0185
+Acute MI,4864,344,0.6874,0.7014,0.014,0.996,1.304,-0.138,-0.0036
+Ischemic Stroke,5281,280,0.7036,0.7168,0.0132,0.991,1.235,-0.268,-0.0067

@@ -1,0 +1,28 @@
+horizon_yr,endpoint,eval_n,events,prevalence_pct,model,auroc,delta_vs_prevent,auprc,brier
+5,Composite Total CVD,4972,420,8.45,AHA PREVENT (2024),0.7097,0.0,0.1844,0.0737
+5,Composite Total CVD,4972,420,8.45,Static LightGBM,0.6763,-0.0334,0.1466,0.0762
+5,Composite Total CVD,4972,420,8.45,Longitudinal LightGBM,0.6633,-0.0464,0.1365,0.077
+10,Composite Total CVD,4672,851,18.21,AHA PREVENT (2024),0.7103,0.0,0.3624,0.1354
+10,Composite Total CVD,4672,851,18.21,Static LightGBM,0.7024,-0.0079,0.3285,0.1385
+10,Composite Total CVD,4672,851,18.21,Longitudinal LightGBM,0.6947,-0.0156,0.3195,0.1398
+5,Heart Failure,5681,318,5.6,AHA PREVENT (2024),0.7285,0.0,0.1463,0.0506
+5,Heart Failure,5681,318,5.6,Static LightGBM,0.7254,-0.0031,0.1354,0.0513
+5,Heart Failure,5681,318,5.6,Longitudinal LightGBM,0.722,-0.0065,0.1321,0.0515
+10,Heart Failure,5240,731,13.95,AHA PREVENT (2024),0.7277,0.0,0.3304,0.1086
+10,Heart Failure,5240,731,13.95,Static LightGBM,0.7478,0.0201,0.345,0.1066
+10,Heart Failure,5240,731,13.95,Longitudinal LightGBM,0.7494,0.0217,0.352,0.1063
+5,Acute MI,5406,193,3.57,AHA PREVENT (2024),0.6737,0.0,0.0805,0.0339
+5,Acute MI,5406,193,3.57,Static LightGBM,0.6656,-0.0081,0.0641,0.0344
+5,Acute MI,5406,193,3.57,Longitudinal LightGBM,0.6582,-0.0154,0.0622,0.0345
+10,Acute MI,4864,344,7.07,AHA PREVENT (2024),0.6874,0.0,0.1565,0.0633
+10,Acute MI,4864,344,7.07,Static LightGBM,0.6803,-0.0071,0.1345,0.0646
+10,Acute MI,4864,344,7.07,Longitudinal LightGBM,0.6687,-0.0187,0.1246,0.0652
+5,Ischemic Stroke,5935,142,2.39,AHA PREVENT (2024),0.7456,0.0,0.0868,0.0227
+5,Ischemic Stroke,5935,142,2.39,Static LightGBM,0.7065,-0.0391,0.0537,0.0234
+5,Ischemic Stroke,5935,142,2.39,Longitudinal LightGBM,0.7058,-0.0398,0.0526,0.0234
+10,Ischemic Stroke,5281,280,5.3,AHA PREVENT (2024),0.7036,0.0,0.1341,0.0484
+10,Ischemic Stroke,5281,280,5.3,Static LightGBM,0.6796,-0.024,0.1108,0.0495
+10,Ischemic Stroke,5281,280,5.3,Longitudinal LightGBM,0.6776,-0.0261,0.0995,0.0499
+10,Hemorrhagic Stroke,5182,30,0.58,AHA PREVENT (2024),0.7241,0.0,0.0138,0.0057
+10,Hemorrhagic Stroke,5182,30,0.58,Static LightGBM,0.6535,-0.0706,0.0105,0.0058
+10,Hemorrhagic Stroke,5182,30,0.58,Longitudinal LightGBM,0.6682,-0.0559,0.0107,0.0058

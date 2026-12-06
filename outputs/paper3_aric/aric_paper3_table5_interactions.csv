@@ -1,0 +1,5 @@
+endpoint,hr_int_x_highPP60,p_int_highPP60,hr_int_x_PP_per10mmHg,p_int_PP_cont,hr_int_x_CKD60,p_int_CKD60
+Composite Total CVD,0.843,0.3049,0.98,0.7217,0.785,0.3128
+Heart Failure,0.989,0.9454,1.073,0.2144,1.01,0.9668
+Ischemic Stroke,1.106,0.7312,1.007,0.9478,0.59,0.2042
+All-Cause Mortality,1.294,0.0176,1.116,0.0074,0.908,0.5433

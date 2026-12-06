@@ -1,0 +1,27 @@
+characteristic,aric_n6597,missing_pct
+"Total Hypertensive Cohort, N",6597,0.0
+"Age at Landmark (Visit 4), years",63.7 +/- 5.7,0.0
+Female sex,3649 (55.3%),0.0
+Male sex,2948 (44.7%),0.0
+White race,4788 (72.6%),0.0
+Black / African American,1809 (27.4%),0.0
+"Follow-up post-Visit 4, years","18.8 [11.8, 20.9]",0.2
+"Visit 4 SBP, mmHg",134.7 +/- 19.8,0.0
+"Visit 4 DBP, mmHg",73.0 +/- 11.0,0.0
+"Visit 4 Pulse Pressure, mmHg",61.7 +/- 17.0,0.0
+"Pre-V4 SBP ARV (V1-V4), mmHg","12.0 [8.0, 17.3]",0.0
+"2021 CKD-EPI eGFR (V4), mL/min/1.73m2",85.8 +/- 17.0,0.0
+"Pre-V4 eGFR slope, mL/min/yr","-1.5 [-2.6, -0.8]",0.0
+Baseline CKD at V4 (eGFR < 60),548 (8.3%),0.0
+"BMI (V4), kg/m2",29.8 +/- 5.9,0.2
+"Total Cholesterol (V4), mg/dL",200.1 +/- 37.6,0.8
+"HDL Cholesterol (V4), mg/dL",48.9 +/- 16.1,0.8
+"LDL Cholesterol (V4), mg/dL",121.7 +/- 33.7,2.8
+"Triglycerides (V4), mg/dL","129.0 [93.0, 183.0]",0.8
+"Glucose (V4), mg/dL","102.0 [95.0, 116.0]",0.8
+Current smoker (V4),903 (13.7%),0.0
+"Diabetes mellitus (V4, ADA 126)",1479 (22.4%),0.0
+Atrial fibrillation (<= V4),259 (3.9%),0.0
+Prevalent CHD (<= V4),836 (12.7%),0.0
+Active antihypertensive Rx (V4),4801 (72.8%),0.0
+Active Statin (V4),988 (15.0%),0.0

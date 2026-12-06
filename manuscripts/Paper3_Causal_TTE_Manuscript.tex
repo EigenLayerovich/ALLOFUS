@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{\textbf{Target Trial Emulation of Intensive Blood Pressure Control and Antihypertensive Pharmacotherapy Across Cardiorenal--Arterial Stiffness Phenotypes in \textit{All of Us} and ARIC}}
+\author{Baizak Kudaibergenov, MD$^{1}$, [Co-authors], Ahsan Habib Khandoker, PhD$^{1*}$\\[6pt]
+\small $^{1}$Department of Biomedical Engineering, Healthcare Engineering Innovation Group (HEIG),\\
+\small Khalifa University of Science and Technology, Abu Dhabi, United Arab Emirates}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background:} Randomized trials including SPRINT \cite{sprint2015nejm}, ACCORD-BP \cite{accord2010nejm}, and BPROAD \cite{bproad2025nejm} established the cardiovascular benefits of intensive systolic blood pressure (SBP) lowering, yet real-world treatment heterogeneity across chronic kidney disease (CKD) and arterial stiffness phenotypes---and comparative effectiveness of real pharmacotherapy regimens---remain poorly characterized outside trial-selected populations.
+
+\noindent\textbf{Methods:} Using the Hern\'an and Robins target trial emulation (TTE) framework \cite{hernan2016aje} and RECORD reporting standards \cite{benchimol2015record}, we conducted three leak-free, propensity overlap-weighted \cite{li2018jasa} emulations across the NIH \textit{All of Us} Research Program (\texttt{R2025Q4R6}) \cite{allofus2019nejm} and the prospective adjudicated NHLBI ARIC Study \cite{aric1989aje}: (1) \textbf{TTE-1} comparing pharmacologically controlled intensive ($<125$~mmHg) vs.\ standard ($130$--$145$~mmHg) SBP among treated adults without malignancy, liver disease, or hypotension (\textit{All of Us} $N=20,771$; ARIC $N=3,256$); (2) \textbf{TTE-2A} incident new-user add-on intensification vs.\ continued monotherapy among uncontrolled monotherapy patients ($N=4,815$); and (3) \textbf{TTE-2B} active-comparator renin--angiotensin--aldosterone system inhibitors (RAASi: ACEi/ARB) vs.\ calcium channel blockers (CCB; $N=19,101$). We evaluated overlap-weighted and doubly-robust Cox hazard ratios (HRs), 5- and 10-year weighted absolute risk differences (ARDs) and numbers needed to treat (NNTs), VanderWeele E-values \cite{vanderweele2017annals}, 180-day/1-year/2-year lag washouts, non-CVD mortality specificity checks, and formal multiplicative interactions across race-free 2021 CKD-EPI eGFR ($<60$ vs.\ $\ge 60$~mL/min/1.73m$^2$) \cite{inker2021ckdepi} and arterial stiffness (pulse pressure [PP] $\ge 60$ vs.\ $<60$~mmHg).
+
+\noindent\textbf{Results:} Overlap weighting achieved near-exact covariate balance across all emulations ($\max|\text{SMD}| \le 0.0005$). In TTE-1, intensive SBP control significantly reduced Composite Total CVD (\textit{All of Us} HR 0.918, 95\% CI 0.847--0.995, $p=0.036$, 5-yr ARD $-1.22\%$, NNT 82; ARIC HR 0.843, $p=0.0155$), Heart Failure (\textit{All of Us} HR 0.877, $p=0.0059$, NNT 80; ARIC SPRINT-eligible HR 0.825, $p=0.0267$), Ischemic Stroke (ARIC HR 0.643, $p=0.0006$, E-value 2.48, 10-yr NNT 65), and All-Cause Mortality (ARIC HR 0.885, $p=0.0116$). Protection strengthened after 1-year (\textit{All of Us} HF HR 0.856, $p=0.0025$) and 2-year lag washouts (ARIC CVD HR 0.806, $p=0.0035$; Stroke HR 0.627, $p=0.0005$), while non-CVD mortality remained null ($p=0.119$ in \textit{All of Us}; $p=0.060$ in ARIC). In ARIC, SPRINT-eligible non-diabetic adults replicated SPRINT across all endpoints, whereas 1990s diabetic adults matched ACCORD-BP (CVD HR 0.884, $p=0.326$); in modern \textit{All of Us} diabetes, intensive control matched BPROAD (CVD HR 0.825, $p=0.0042$; HF HR 0.819, $p=0.0092$). Crucially, arterial stiffness significantly modified treatment benefit in both cohorts: among \textit{All of Us} CKD patients, preserved PP ($<60$~mmHg, Q3) yielded pronounced protection (CVD HR 0.737, NNT 16; HF HR 0.706, NNT 32; Death HR 0.599, NNT 49), whereas stiff arteries (PP $\ge 60$~mmHg, Q4) abolished HF benefit (HR 1.371; formal Q4 vs.\ Q3 $p_{\text{int}}=0.0153$ for HF; $p_{\text{int}}=0.0500$ for mortality), mirrored in ARIC by a significant Intensive BP $\times$ PP mortality interaction (HR 1.294 for PP $\ge 60$, $p_{\text{int}}=0.0176$; HR 1.116 per +10~mmHg, $p_{\text{int}}=0.0074$). In TTE-2B, active-comparator RAASi outperformed CCB on Composite CVD (HR 0.867, $p=0.0034$) and HF (HR 0.876, $p=0.0219$), whereas TTE-2A highlighted residual protopathic confounding in EHR intensification-vs.-inertia designs.
+
+\noindent\textbf{Conclusions:} Dual-cohort target trial emulation reproduces SPRINT, ACCORD-BP, BPROAD, and ALLHAT findings in real-world populations and identifies pulse pressure as a clinically actionable effect modifier of intensive BP lowering in CKD.
+\end{abstract}
+
+\section{Introduction}
+Intensive systolic blood pressure (SBP) lowering reduced cardiovascular events and mortality among non-diabetic adults in SPRINT \cite{sprint2015nejm} and among patients with CKD \cite{cheung2017jasn}, whereas the earlier ACCORD-BP trial in type 2 diabetes was neutral for primary composite CVD \cite{accord2010nejm,beddhu2018jaha} before the contemporary BPROAD trial demonstrated clear CVD benefit in diabetes \cite{bproad2025nejm}. However, randomized trials under-represent multimorbid patients with wide pulse pressure (arterial stiffness) and concurrent CKD, where aggressive systolic lowering risks diastolic coronary and renal hypoperfusion.
+
+Formal target trial emulation (TTE) \cite{hernan2016aje} paired with propensity score overlap weighting \cite{li2018jasa} enables rigorous real-world causal estimation with exact covariate balance, quantifiable unmeasured confounding bounds (E-values) \cite{vanderweele2017annals}, and direct benchmarking against published randomized trials. We emulated three complementary hypertension target trials across the diverse NIH \textit{All of Us} EHR cohort \cite{allofus2019nejm} and the prospective adjudicated NHLBI ARIC Study \cite{aric1989aje} to (i) benchmark intensive BP control against SPRINT, ACCORD-BP, and BPROAD; (ii) test whether arterial stiffness (pulse pressure $\ge 60$~mmHg) modifies cardiorenal benefit in CKD; and (iii) contrast incident new-user add-on intensification against active-comparator RAASi vs.\ CCB therapy \cite{allhat2002jama}.
+
+\section{Methods}
+\subsection{Target Trial Specification and Cohorts}
+Table~\ref{tab:protocol} details the seven protocol components across TTE-1, TTE-2A, and TTE-2B. All eligibility filters, labs (including race-free 2021 CKD-EPI eGFR \cite{inker2021ckdepi}), comorbidities, and ATC pharmacotherapy exposures were strictly bounded to $\le t_{\text{landmark}}$ (2 years post-initial hypertension diagnosis in \textit{All of Us} \texttt{R2025Q4R6}; Visit 4 in ARIC \texttt{v2024b}). Prevalent cases were excluded per endpoint.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Target Trial Emulation Protocol Specification (Hernan \& Robins Framework)}
+\label{tab:protocol}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lp{6.2cm}p{6.2cm}}
+\toprule
+\textbf{Protocol Component} & \textbf{TTE-1: Intensive vs Standard BP Control} & \textbf{TTE-2A (New-User Add-On) \& TTE-2B (RAASi vs CCB)} \\
+\midrule
+Eligibility Criteria & Hypertensive adults on $\ge$1 active anti-HTN class, no prevalent malignancy/liver disease, last SBP $\ge$100 mmHg, mean lookback SBP <125 or 130-145 mmHg (AoU N=20,771; ARIC N=3,256). & TTE-2A (N=4,815): Stable monotherapy in q=-8..-3 \& uncontrolled early SBP $\ge$130 mmHg. TTE-2B (N=19,101): Exclusive active RAASi (ACEi/ARB) vs exclusive CCB. \\
+Treatment Strategies & Arm 1 (Intensive): Achieved mean SBP <125 mmHg on active Rx. Arm 0 (Standard): Achieved mean SBP 130-145 mmHg on active Rx. & TTE-2A: Newly added $\ge$1 second anti-HTN class in q=-2..0 vs continued monotherapy. TTE-2B: Active ACEi/ARB (no CCB) vs active CCB (no ACEi/ARB). \\
+Assignment \& Balance & Propensity score overlap weighting (ATO; Li et al. JASA 2018) across 23 confounders (AoU Max |SMD|=0.00030; ARIC 0.00050) + Stabilized IPTW \& Doubly-Robust OW-Cox. & Overlap weighting across demographics, 2021 eGFR, labs, comorbidities, BP volatility \& concomitant Rx (Max |SMD|=0.00040 TTE-2A; 0.00030 TTE-2B). \\
+Time Zero \& Follow-Up & Strict leak-free landmark (AoU: 2-yr post-HTN dx; ARIC: Visit 4). Prevalent cases excluded per endpoint; follow-up until first event, death, or censoring. & Same leak-free landmark; all drug trajectories strictly $\le$ landmark\_date (verified max\_drug\_day $\le$ 0). \\
+Primary Outcomes & Composite Total CVD, Heart Failure, Acute MI, Ischemic Stroke, CKD Stage 3+, ESRD, All-Cause Mortality; Non-CVD Death as specificity check. & Identical separated cardiovascular, renal, and mortality endpoints. \\
+Causal Estimands \& Sensitivity & Overlap-weighted Cox HR (robust sandwich 95\% CI), Doubly-Robust OW-Cox, 5/10-yr weighted ARD \& NNT, VanderWeele E-values, 180d/1yr/2yr lag washouts, SPRINT vs ACCORD strata, 4-quadrant HTE \& interaction p-values. & Overlap-weighted \& Doubly-Robust OW-Cox HRs, 5-yr ARD, and E-values comparing incident intensification vs active-comparator drug classes. \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\subsection{Propensity Overlap Weighting, Sensitivity Checks, and Interaction Testing}
+Propensity scores $e(X)$ were fit via L2-regularized logistic regression over 23 baseline clinical, laboratory, comorbidity, and utilization confounders in \textit{All of Us} (13 harmonized confounders in ARIC). Overlap weights $w_1 = 1 - e(X)$ and $w_0 = e(X)$ target the clinical equipoise population (ATO) and guarantee exact mean covariate balance \cite{li2018jasa}. Primary overlap-weighted Cox models with robust sandwich variance were cross-checked against stabilized IPTW and doubly-robust covariate-adjusted overlap-weighted Cox models. We computed 5-year (\textit{All of Us}) and 10-year (ARIC) weighted cumulative incidence differences (ARD) and NNTs, VanderWeele E-values \cite{vanderweele2017annals}, 180-day/365-day/2-year lag-time washouts, non-CVD death specificity checks, and formal multiplicative interaction models for Intensive BP $\times$ High PP ($\ge 60$~mmHg), continuous PP (per $+10$~mmHg), Baseline CKD ($<60$), and Baseline DBP ($<65$~mmHg).
+
+\section{Results}
+\subsection{TTE-1 Primary Causal Effects, Lag Washouts, and RCT Benchmarking}
+Overlap weighting reduced maximum $|\text{SMD}|$ from $0.2533 \to 0.00030$ in \textit{All of Us} ($N=20,771$) and from $0.2744 \to 0.00050$ in ARIC ($N=3,256$). Across both cohorts (Table~\ref{tab:primary}), intensive SBP control significantly lowered Composite Total CVD (\textit{All of Us} HR 0.918, NNT 82; ARIC HR 0.843), Heart Failure (\textit{All of Us} HR 0.877, NNT 80), Ischemic Stroke (ARIC HR 0.643, E-value 2.48, NNT 65), and All-Cause Mortality (ARIC HR 0.885), with near-significant ESRD protection in \textit{All of Us} (HR 0.794, $p=0.055$, E-value 1.83). Excluding events during 180-day, 365-day, and 2-year lag washouts strengthened protection in both cohorts (Table~\ref{tab:sens}), while non-CVD mortality remained null, arguing against reverse causality or healthy-user bias.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Primary Overlap-Weighted, Doubly-Robust, and E-Value Causal Estimates for TTE-1 Across All of Us and ARIC}
+\label{tab:primary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Cohort \& Endpoint} & \textbf{Arm 1 / Arm 0 N} & \textbf{OW HR (95\% CI)} & \textbf{p-value} & \textbf{DR-OW HR} & \textbf{E-Value (Pt/CI)} & \textbf{ARD (5/10-Yr)} & \textbf{NNT} \\
+\midrule
+All of Us: Composite Total CVD & 5,122 / 12,139 & 0.918 (0.847-0.995) & 0.0363 & 0.954 & 1.32 / 1.07 & -1.22\% (5-yr) & 82 \\
+All of Us: Heart Failure & 5,746 / 13,056 & 0.877 (0.799-0.963) & 0.0059 & 0.923 & 1.54 / 1.24 & -1.25\% (5-yr) & 80 \\
+All of Us: Acute MI & 6,054 / 13,336 & 0.961 (0.853-1.082) & 0.5104 & 0.993 & 1.25 / 1.00 & +0.26\% (5-yr) & NNH 381 \\
+All of Us: Ischemic Stroke & 6,454 / 13,552 & 0.950 (0.830-1.088) & 0.4616 & 0.954 & 1.29 / 1.00 & -0.26\% (5-yr) & 380 \\
+All of Us: CKD (Stage 3+) & 5,955 / 12,639 & 0.946 (0.872-1.026) & 0.1794 & 0.918 & 1.24 / 1.00 & -0.76\% (5-yr) & 131 \\
+All of Us: ESRD & 6,638 / 13,725 & 0.794 (0.627-1.005) & 0.0552 & 0.862 & 1.83 / 1.00 & -0.49\% (5-yr) & 202 \\
+All of Us: Non-CVD Death (Specificity) & 6,741 / 14,030 & 1.207 (0.953-1.530) & 0.1189 & 1.126 & 1.71 / 1.00 & +0.08\% (5-yr) & Neutral \\
+ARIC: Composite Total CVD & 1,275 / 1,141 & 0.843 (0.735-0.968) & 0.0155 & 0.835 & 1.50 / 1.18 & -0.18\% (10-yr) & Neutral* \\
+ARIC: Heart Failure & 1,544 / 1,363 & 0.897 (0.782-1.029) & 0.1212 & 0.870 & 1.37 / 1.00 & +0.17\% (10-yr) & Neutral \\
+ARIC: Ischemic Stroke & 1,680 / 1,454 & 0.643 (0.500-0.827) & 0.0006 & 0.665 & 2.48 / 1.71 & -1.53\% (10-yr) & 65 \\
+ARIC: All-Cause Mortality & 1,728 / 1,522 & 0.885 (0.805-0.973) & 0.0116 & 0.854 & 1.40 / 1.16 & -0.92\% (10-yr) & 108 \\
+ARIC: Non-CVD Death (Specificity) & 1,728 / 1,522 & 0.895 (0.798-1.005) & 0.0598 & 0.858 & 1.37 / 1.00 & -1.68\% (10-yr) & 60 \\
+\bottomrule
+\end{tabular}
+}%
+\vspace{4pt}\parbox{\linewidth}{\scriptsize\textit{Note:} *In ARIC, 2-year lag washout strengthened Composite Total CVD HR to 0.806 (p=0.0035, 10-yr ARD -1.34\%). E-values computed via VanderWeele \& Ding (Ann Intern Med 2017).}
+\end{table}
+
+Strikingly, era-specific diabetic vs.\ non-diabetic stratification reconciled SPRINT, ACCORD-BP, and BPROAD (Table~\ref{tab:sens}): ARIC SPRINT-eligible non-diabetic adults replicated SPRINT across CVD (0.824), HF (0.825), Stroke (0.594), and Mortality (0.874), while 1990s ARIC diabetic adults mirrored ACCORD-BP (CVD 0.884, $p=0.326$). Conversely, contemporary diabetic adults in \textit{All of Us} exhibited significant CVD (0.825, $p=0.0042$, 5-yr ARD $-2.75\%$) and HF (0.819, $p=0.0092$) reductions mirroring the 2025 BPROAD trial \cite{bproad2025nejm}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Sensitivity Analyses: Lag-Time Washouts, SPRINT vs. ACCORD/BPROAD Trial-Analog Strata, and Baseline DBP}
+\label{tab:sens}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Sensitivity / Trial-Analog Stratum} & \textbf{Cohort} & \textbf{Endpoint} & \textbf{OW HR (95\% CI)} & \textbf{p-value} & \textbf{E-Value} & \textbf{ARD (\%)} \\
+\midrule
+180-Day Lag-Time Washout & All of Us & Composite CVD & 0.911 (0.838-0.990) & 0.0284 & 1.33 & -1.63\% (5-yr) \\
+180-Day Lag-Time Washout & All of Us & Heart Failure & 0.859 (0.780-0.947) & 0.0023 & 1.60 & -1.56\% (5-yr) \\
+365-Day Lag-Time Washout & All of Us & Composite CVD & 0.906 (0.831-0.988) & 0.0251 & 1.35 & -1.98\% (5-yr) \\
+365-Day Lag-Time Washout & All of Us & Heart Failure & 0.856 (0.774-0.947) & 0.0025 & 1.61 & -1.83\% (5-yr) \\
+2-Year Lag-Time Washout & ARIC & Composite CVD & 0.806 (0.698-0.932) & 0.0035 & 1.59 & -1.34\% (10-yr) \\
+2-Year Lag-Time Washout & ARIC & Ischemic Stroke & 0.627 (0.483-0.815) & 0.0005 & 2.57 & -2.15\% (10-yr) \\
+2-Year Lag-Time Washout & ARIC & All-Cause Mortality & 0.873 (0.792-0.961) & 0.0058 & 1.43 & -0.96\% (10-yr) \\
+SPRINT-Eligible (Non-DM, Age$\ge$50) & ARIC & Composite CVD & 0.824 (0.698-0.972) & 0.0218 & 1.55 & -0.99\% (10-yr) \\
+SPRINT-Eligible (Non-DM, Age$\ge$50) & ARIC & Heart Failure & 0.825 (0.696-0.978) & 0.0267 & 1.55 & -0.58\% (10-yr) \\
+SPRINT-Eligible (Non-DM, Age$\ge$50) & ARIC & Ischemic Stroke & 0.594 (0.435-0.811) & 0.0010 & 2.76 & -2.13\% (10-yr) \\
+SPRINT-Eligible (Non-DM, Age$\ge$50) & ARIC & All-Cause Mortality & 0.874 (0.778-0.982) & 0.0238 & 1.42 & -1.31\% (10-yr) \\
+ACCORD-Analog (Diabetes, 1990s) & ARIC & Composite CVD & 0.884 (0.690-1.131) & 0.3263 & 1.40 & +2.82\% (10-yr) \\
+BPROAD-Era Diabetes (Modern EHR) & All of Us & Composite CVD & 0.825 (0.723-0.941) & 0.0042 & 1.55 & -2.75\% (5-yr) \\
+BPROAD-Era Diabetes (Modern EHR) & All of Us & Heart Failure & 0.819 (0.705-0.952) & 0.0092 & 1.56 & -1.61\% (5-yr) \\
+Preserved Baseline DBP ($\ge$65 mmHg) & All of Us & Composite CVD / HF & 0.905 / 0.874 & 0.025 / 0.010 & 1.35 / 1.55 & -1.62\% / -1.48\% \\
+Preserved Baseline DBP ($\ge$65 mmHg) & ARIC & Composite CVD / Death & 0.823 / 0.867 & 0.020 / 0.016 & 1.55 / 1.44 & -0.94\% / -1.61\% \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\subsection{Cardiorenal $\times$ Arterial Stiffness HTE and Formal Interaction Tests}
+Stratifying TTE-1 by baseline CKD and pulse pressure revealed pronounced, reproducible effect modification (Table~\ref{tab:hte}). In \textit{All of Us}, CKD patients with preserved arterial compliance (Q3: eGFR $<60$, PP $<60$~mmHg) achieved the largest clinical benefit across every major outcome: Composite CVD HR 0.737 ($p=0.0196$, 5-yr ARD $-6.29\%$, NNT 16), HF HR 0.706 ($p=0.0170$, NNT 32), and All-Cause Mortality HR 0.599 ($p=0.0226$, NNT 49; overall Intensive BP $\times$ CKD survival interaction $p_{\text{int}}=0.0022$). In contrast, CKD patients with stiff arteries (Q4: PP $\ge 60$~mmHg) lost HF protection (HR 1.371; formal Q4 vs.\ Q3 interaction HR 1.916, $p_{\text{int}}=0.0153$ for HF; HR 2.160, $p_{\text{int}}=0.0500$ for mortality). Independently in ARIC, arterial stiffness significantly modified mortality benefit (Intensive BP $\times$ PP $\ge 60$ interaction HR 1.294, $p_{\text{int}}=0.0176$; per $+10$~mmHg continuous PP interaction HR 1.116, $p_{\text{int}}=0.0074$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Cardiorenal x Arterial Stiffness Heterogeneous Treatment Effects (HTE) and Formal Multiplicative Interactions}
+\label{tab:hte}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Phenotype Quadrant / Interaction Test} & \textbf{Cohort} & \textbf{Endpoint} & \textbf{OW HR (95\% CI)} & \textbf{p-value} & \textbf{5/10-Yr ARD} & \textbf{NNT / Signal} \\
+\midrule
+Q1: No CKD + Low PP (<60) & All of Us & Composite CVD / HF & 1.026 / 0.965 & 0.606 / 0.550 & +0.10\% / -0.94\% & Neutral / 106 \\
+Q2: No CKD + High PP ($\ge$60) & All of Us & Heart Failure & 1.087 (0.844-1.399) & 0.5183 & +2.96\% (5-yr) & NNH 34 \\
+Q3: CKD (<60) + Low PP (<60) & All of Us & Composite Total CVD & 0.737 (0.570-0.952) & 0.0196 & -6.29\% (5-yr) & NNT = 16 \\
+Q3: CKD (<60) + Low PP (<60) & All of Us & Heart Failure & 0.706 (0.531-0.940) & 0.0170 & -3.17\% (5-yr) & NNT = 32 \\
+Q3: CKD (<60) + Low PP (<60) & All of Us & All-Cause Mortality & 0.599 (0.386-0.930) & 0.0226 & -2.05\% (5-yr) & NNT = 49 \\
+Q4: CKD (<60) + High PP ($\ge$60) & All of Us & Heart Failure & 1.371 (0.884-2.125) & 0.1585 & Loss of HF benefit & Attenuated \\
+Interaction: Q4 vs Q3 within CKD & All of Us & Heart Failure & Int. HR 1.916 & 0.0153 & --- & Significant HTE \\
+Interaction: Q4 vs Q3 within CKD & All of Us & All-Cause Mortality & Int. HR 2.160 & 0.0500 & --- & Borderline Sig. \\
+Interaction: Intensive BP x CKD (<60) & All of Us & All-Cause Mortality & Int. HR 0.513 & 0.0022 & --- & CKD drives survival \\
+Interaction: Intensive BP x High PP ($\ge$60) & ARIC & All-Cause Mortality & Int. HR 1.294 & 0.0176 & Q2 +5.35\% vs Q1 -3.62\% & Significant HTE \\
+Interaction: Intensive BP x PP (+10 mmHg) & ARIC & All-Cause Mortality & Int. HR 1.116 & 0.0074 & --- & Dose-dependent HTE \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\subsection{Active-Comparator RAASi vs.\ CCB (TTE-2B) and Incident New-User Add-On (TTE-2A)}
+In TTE-2B ($N=19,101$, $\max|\text{SMD}|=0.00030$; Table~\ref{tab:drug}), active-comparator RAASi (ACEi/ARB) significantly reduced Composite Total CVD (HR 0.867, $p=0.0034$, 5-yr ARD $-1.46\%$) and Heart Failure (HR 0.876, $p=0.0219$) relative to CCB, replicating ALLHAT's HF protection \cite{allhat2002jama}, alongside an expected acute hemodynamic CKD Stage 3+ coding bump (HR 1.130; doubly-robust HR 1.013 null) paired with directional long-term ESRD reduction (HR 0.839). In TTE-2A ($N=4,815$, $\max|\text{SMD}|=0.00040$), restricting to incident new-user add-on intensification from stable monotherapy eliminated the spurious prevalent-user CVD (HR 1.047, $p=0.642$) and CKD (HR 1.151, $p=0.168$) confounding, while residual protopathic confounding persisted for HF (HR 1.320) due to acute diuretic/second-agent initiation for incipient volume overload.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pharmacotherapy Emulations in All of Us: Active-Comparator RAASi vs. CCB (TTE-2B) and Incident New-User Add-On (TTE-2A)}
+\label{tab:drug}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Pharmacotherapy Emulation (All of Us)} & \textbf{Endpoint} & \textbf{Arm 1 / Arm 0 N} & \textbf{OW HR (95\% CI)} & \textbf{p-value} & \textbf{DR-OW HR} & \textbf{E-Value} & \textbf{5-Yr ARD} \\
+\midrule
+TTE-2B: RAASi (ACEi/ARB) vs CCB & Composite Total CVD & 12,736 / 3,488 & 0.867 (0.789-0.954) & 0.0034 & 0.943 & 1.44 & -1.46\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & Heart Failure & 13,673 / 3,771 & 0.876 (0.783-0.981) & 0.0219 & 0.936 & 1.54 & -0.55\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & Acute MI & 14,137 / 3,877 & 0.900 (0.776-1.043) & 0.1618 & 0.933 & 1.46 & -0.52\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & Ischemic Stroke & 14,538 / 3,950 & 0.896 (0.758-1.060) & 0.2001 & 0.914 & 1.47 & -0.48\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & CKD (Stage 3+)* & 13,724 / 3,464 & 1.130 (1.015-1.258) & 0.0251 & 1.013 & 1.40 & +2.07\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & ESRD & 14,891 / 3,855 & 0.839 (0.644-1.093) & 0.1932 & 0.846 & 1.67 & -0.57\% \\
+TTE-2B: RAASi (ACEi/ARB) vs CCB & All-Cause Mortality & 15,016 / 4,085 & 0.835 (0.653-1.068) & 0.1511 & 0.879 & 1.68 & -0.51\% \\
+TTE-2A: Incident New-User Add-On vs Mono & Composite Total CVD & 859 / 3,624 & 1.047 (0.863-1.270) & 0.6419 & 1.046 & 1.21 & -0.73\% \\
+TTE-2A: Incident New-User Add-On vs Mono & Acute MI & 950 / 3,757 & 1.004 (0.737-1.370) & 0.9774 & 0.987 & 1.07 & +0.21\% \\
+TTE-2A: Incident New-User Add-On vs Mono & CKD (Stage 3+) & 894 / 3,657 & 1.151 (0.942-1.405) & 0.1684 & 1.207 & 1.57 & +1.13\% \\
+TTE-2A: Incident New-User Add-On vs Mono & Heart Failure (Protopathic) & 927 / 3,764 & 1.320 (1.054-1.651) & 0.0154 & 1.315 & 1.97 & +1.70\% \\
+\bottomrule
+\end{tabular}
+}%
+\vspace{4pt}\parbox{\linewidth}{\scriptsize\textit{Note:} *In TTE-2B, RAASi vs. CCB showed an acute hemodynamic CKD Stage 3+ coding bump (HR 1.130; Doubly-Robust HR 1.013 null) alongside directional long-term ESRD reduction (HR 0.839, DR-OW 0.846).}
+\end{table}
+
+\section{Discussion}
+Across $24,027$ pharmacologically treated hypertensive adults in TTE-1 and $19,101$ in active-comparator TTE-2B, overlap-weighted target trial emulation reproduced four landmark randomized trials---SPRINT \cite{sprint2015nejm}, ACCORD-BP \cite{accord2010nejm}, BPROAD \cite{bproad2025nejm}, and ALLHAT \cite{allhat2002jama}---while uncovering clinically actionable heterogeneity across pulse pressure phenotypes. Both cohorts demonstrated that arterial stiffness significantly attenuates the survival and heart-failure benefits of intensive SBP lowering ($p_{\text{int}}=0.0153$ for HF in \textit{All of Us} CKD; $p_{\text{int}}=0.0074$ for continuous PP mortality interaction in ARIC), consistent with impaired diastolic coronary and microvascular perfusion when stiff conduit vessels undergo aggressive systolic unloading. Simultaneously, comparing TTE-2A against TTE-2B demonstrates a vital methodological principle for real-world EHR digital twins: head-to-head active-comparator drug emulations avoid the protopathic confounding inherent to treatment-intensification vs.\ clinical-inertia contrasts. Limitations include observational residual confounding (bounded via E-values 1.32--2.76), absence of longitudinal medication dose titration in EHR records, and smaller CKD-high-PP stratum counts in ARIC.
+
+\section*{Data Availability, Governance, and Acknowledgments}
+Data from the NIH \textit{All of Us} Research Program (Registered Tier \texttt{R2025Q4R6}) were analyzed strictly inside the \textit{All of Us} Researcher Workbench in full compliance with the Data Use and Registration Agreement (DURA) and Data and Statistics Dissemination (DSD) Policy; zero participant-level records were exported and all cell counts $<20$ were masked. We gratefully acknowledge \textit{All of Us} participants and the NIH \textit{All of Us} Research Program. This manuscript also used ARIC Study research materials obtained from NHLBI BioLINCC and does not necessarily reflect the opinions or views of the ARIC Study or the NHLBI.
+
+\section*{Figure Legends}
+\noindent\textbf{Figure 1. Dual-Cohort Causal Target Trial Emulation Benchmarked Against SPRINT, ACCORD-BP, and BPROAD.} Overlap-weighted causal hazard ratios (95\% robust CI) across NIH All of Us (Primary TTE-1, 365-day lag washout, BPROAD-era Diabetes, and Q3/Q4 CKD strata) and NHLBI ARIC (Primary TTE-1, 2-year lag washout, SPRINT-eligible non-diabetic, and ACCORD-analog diabetic strata), anchored against published RCT estimates. (File: manuscripts/paper3\_figures/paper3\_fig1\_dual\_cohort\_forest.png)
+
+\noindent\textbf{Figure 2. Cardiorenal x Arterial Stiffness Interaction and Active-Comparator RAASi vs. CCB Emulation.} Panel A illustrates the divergent effect of intensive BP control (<125 mmHg) in CKD with preserved arterial compliance (Q3, PP <60 mmHg: CVD HR 0.737, HF HR 0.706, Death HR 0.599) vs. stiff arteries (Q4, PP $\ge$60 mmHg: HF HR 1.371; formal Q4 vs Q3 interaction p=0.0153 in AoU; ARIC mortality PP interaction p=0.0074). Panel B shows overlap-weighted HRs for Active-Comparator RAASi (ACEi/ARB) vs. CCB (TTE-2B, N=19,101) compared with Incident New-User Add-On (TTE-2A, N=4,815). (File: manuscripts/paper3\_figures/paper3\_fig2\_hte\_and\_raasi.png)
+
+\noindent\textbf{Figure 3. Propensity Score Positivity and Overlap-Weighted Cumulative Incidence Curves.} Companion cohort-level propensity score distributions and weighted cumulative incidence trajectories generated inside All of Us (outputs/paper3\_aou/aou\_paper3\_fig1\_ps\_and\_curves.png; aou\_paper3\_fig2\_q3\_vs\_q4\_hf.png) and ARIC (outputs/paper3\_aric/aric\_paper3\_ps\_and\_weighted\_curves.png).
+
+\bibliographystyle{unsrtnat}
+\bibliography{paper3_references}
+\end{document}

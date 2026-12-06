@@ -1,0 +1,16 @@
+endpoint,covariate,hr,ci_lo,ci_hi,p_value,c_index
+Composite Total CVD,sbp_arv_lookback,1.0073,1.0017,1.0129,0.010217138135515443,0.6832
+Composite Total CVD,last_pulse_pressure,1.0082,1.0043,1.0121,3.491213946496292e-05,0.6832
+Composite Total CVD,egfr_slope_per_yr_lookback,0.9527,0.9195,0.9871,0.007401757030573722,0.6832
+Heart Failure,sbp_arv_lookback,1.0098,1.0042,1.0155,0.0005692013981325451,0.718
+Heart Failure,last_pulse_pressure,1.0099,1.0061,1.0138,3.714437886164938e-07,0.718
+Heart Failure,egfr_slope_per_yr_lookback,0.9422,0.9096,0.976,0.0009258394511863628,0.718
+Acute MI,sbp_arv_lookback,1.0045,0.9965,1.0126,0.26817156621618254,0.6807
+Acute MI,last_pulse_pressure,1.007,1.0023,1.0117,0.0033894628347973708,0.6807
+Acute MI,egfr_slope_per_yr_lookback,0.9728,0.9284,1.0192,0.245752189275657,0.6807
+Ischemic Stroke,sbp_arv_lookback,1.0034,0.995,1.0118,0.42872226915818346,0.6948
+Ischemic Stroke,last_pulse_pressure,1.0057,1.0011,1.0104,0.015601457144506616,0.6948
+Ischemic Stroke,egfr_slope_per_yr_lookback,0.9624,0.9186,1.0082,0.106442429828135,0.6948
+Hemorrhagic Stroke,sbp_arv_lookback,1.0057,0.9929,1.0186,0.38677302219063414,0.6604
+Hemorrhagic Stroke,last_pulse_pressure,1.0008,0.9948,1.0068,0.7964819994053638,0.6604
+Hemorrhagic Stroke,egfr_slope_per_yr_lookback,0.9965,0.933,1.0643,0.9162037374833737,0.6604

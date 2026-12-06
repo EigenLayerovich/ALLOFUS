@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+polars>=1.0
+pyarrow>=15.0
+duckdb>=1.0
+scikit-learn>=1.4
+scipy>=1.12
+lifelines>=0.28
+lightgbm>=4.3
+torch>=2.2
+google-cloud-bigquery>=3.20
+matplotlib>=3.8
+seaborn>=0.13

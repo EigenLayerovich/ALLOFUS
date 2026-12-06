@@ -1,0 +1,35 @@
+# =============================================================================
+# STRICT DATA GOVERNANCE & PRIVACY .gitignore
+# NIH All of Us DUCC / DSD & NHLBI ARIC BioLINCC RMDA Compliance:
+# NEVER commit participant-level data, raw cohort extracts, or virtual envs.
+# =============================================================================
+
+# Participant-level local or Workbench data directories
+data_aric_local/
+data_raw/
+data_processed/
+ARIC_STUDY/
+*.parquet
+*.feather
+*.sas7bdat
+*.xpt
+*.sav
+*.dta
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & OS clutter
+.env
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx

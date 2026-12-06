@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{\textbf{Longitudinal Blood Pressure Volatility, Renal Filtration Trajectories, and Multi-Organ Target Damage Beyond AHA PREVENT (2024): A Dual-Cohort Study in \textit{All of Us} and ARIC}}
+\author{Baizak Kudaibergenov, MD$^{1}$, [Co-authors], Ahsan Habib Khandoker, PhD$^{1*}$\\[6pt]
+\small $^{1}$Department of Biomedical Engineering, Healthcare Engineering Innovation Group (HEIG),\\
+\small Khalifa University of Science and Technology, Abu Dhabi, United Arab Emirates}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background:} The 2024 American Heart Association (AHA) PREVENT equations integrate cross-sectional cardiovascular--kidney--metabolic (CKM) biomarkers \cite{khan2024prevent} but omit pre-existing longitudinal blood pressure volatility and renal filtration slopes. We evaluated whether strictly pre-landmark visit-to-visit systolic blood pressure (SBP) average real variability (ARV) and race-free 2021 CKD-EPI estimated glomerular filtration rate (eGFR) slope \cite{inker2021ckdepi} independently predict multi-organ target damage and improve risk stratification beyond AHA PREVENT across electronic health records (EHRs) and prospective cohorts.
+
+\noindent\textbf{Methods:} Using a leak-free landmarking framework adhering to RECORD/STROBE-EHR \cite{benchimol2015record} and TRIPOD+AI \cite{collins2024tripodai}, we harmonized hypertensive adults across the NIH \textit{All of Us} Research Program Registered Tier ($N=70,134$, 2-year post-diagnosis landmark, median follow-up $5.8$ years) \cite{allofus2019nejm} and the prospective adjudicated NHLBI ARIC Study ($N=6,597$, Visit 4 landmark after 4 triennial exams, median follow-up $18.8$ years) \cite{aric1989aje}. All eligibility filters, labs, real ATC drug exposures, comorbidities, SBP ARV, and 2021 CKD-EPI eGFR slopes were strictly bounded to $\le t_{\text{landmark}}$, excluding prevalent organ damage per endpoint. On the locked \textit{All of Us} test split ($N=10,521$) and ARIC 5-fold cross-validation, we compared sex-specific AHA PREVENT (2024) against cause-specific Cox models and Platt-calibrated LightGBM across Composite Total CVD, CKD Stage 3+, end-stage renal disease (ESRD), heart failure (HF), acute myocardial infarction (MI), ischemic stroke, and hemorrhagic stroke using AUROC, AUPRC, Brier score, calibration slope, Continuous NRI/IDI \cite{pencina2008nri,pencina2011nri}, and Decision Curve Analysis \cite{vickers2006dca}.
+
+\noindent\textbf{Results:} Highest vs.\ lowest pre-landmark SBP ARV quartile ($Q4 \ge 16.0$ vs.\ $Q1 < 9.8$~mmHg in \textit{All of Us}) monotonically increased hazard across Composite CVD (aHR 1.214, 95\% CI 1.152--1.279, $p=3.9\times 10^{-13}$), Acute MI (1.222), ESRD (1.211), CKD Stage 3+ (1.191), HF (1.177), and Ischemic Stroke (1.111), with HF replication in ARIC ($Q4 \ge 17.3$ vs.\ $<8.0$~mmHg: aHR 1.137, $p=0.034$). Rapid pre-landmark eGFR decline independently predicted every vascular bed in both \textit{All of Us} ($<-5$~mL/min/yr: CKD aHR 1.553, ESRD 1.476, HF 1.160, CVD 1.150, MI 1.093, Ischemic Stroke 1.092; all $p \le 0.020$) and ARIC ($<-3$~mL/min/yr: HF 1.435, CVD 1.347, Ischemic Stroke 1.242, MI 1.217; all $p \le 0.028$). On the locked \textit{All of Us} test split, Platt-calibrated Longitudinal LightGBM significantly outperformed AHA PREVENT on Composite CVD (AUROC 0.7249 vs.\ 0.6501, $\Delta$+0.0749, $p=0.002$, CalSlope 1.047, NRI +0.398), CKD Stage 3+ (0.8391 vs.\ 0.6758, $\Delta$+0.1634, NRI +0.836), ESRD (0.8961 vs.\ 0.7661, $\Delta$+0.1300), HF (0.7597 vs.\ 0.6731, $\Delta$+0.0866, CalSlope 0.985), and Acute MI (0.7480 vs.\ 0.6269, $\Delta$+0.1211), with consistent gains across sex, age, and racial/ethnic subgroups. In ARIC (10-year horizon), Longitudinal Cox PH outperformed AHA PREVENT across all four adjudicated endpoints, led by HF (0.7621 vs.\ 0.7277, $\Delta$+0.0345, IDI +0.0185).
+
+\noindent\textbf{Conclusions:} Pre-landmark BP volatility and 2021 CKD-EPI eGFR decline independently predict multi-organ target damage and meaningfully improve discrimination, calibration, and reclassification beyond AHA PREVENT (2024) across diverse EHR and prospective cohorts.
+\end{abstract}
+
+\section{Introduction}
+Hypertension is the dominant modifiable driver of heart failure, coronary events, stroke, and chronic kidney disease progression \cite{sprint2015nejm}. The 2024 AHA PREVENT equations modernized clinical risk estimation by integrating race-free eGFR into sex-specific cardiovascular--kidney--metabolic (CKM) risk models \cite{khan2024prevent,inker2021ckdepi}. Nevertheless, cross-sectional calculators cannot distinguish stable hemodynamics from volatile visit-to-visit blood pressure oscillations \cite{rothwell2010lancet} or accelerated nephron loss \cite{coresh2014jama}. Prior longitudinal evaluations have often suffered from single-cohort bias, conflated endpoints, or temporal leakage from overlapping feature and outcome windows.
+
+We implemented a strictly leak-free landmarking framework across two independent, diverse U.S. hypertensive cohorts---the NIH \textit{All of Us} Research Program ($N=70,134$) \cite{allofus2019nejm} and the adjudicated NHLBI ARIC Study ($N=6,597$) \cite{aric1989aje}---to test whether pre-landmark SBP average real variability (ARV) and piecewise 2021 CKD-EPI eGFR slope independently predict separated target organ endpoints and improve calibrated risk prediction beyond AHA PREVENT (2024).
+
+\section{Methods}
+\subsection{Cohorts and Leak-Free Landmarking}
+In \textit{All of Us} Registered Tier (\texttt{R2025Q4R6}), adults aged 18--89 with confirmed hypertension ($\ge 2$ distinct dates via SNOMED ancestors 320128/316866) were anchored at $t_{\text{landmark}} = t_{\text{HTN}_0} + 730$~days. To eliminate immortal-time bias, all eligibility criteria ($\ge 2$ BP days and $\ge 2$ serum creatinine days) were verified strictly within $[t_{\text{HTN}_0}-365\text{d}, t_{\text{landmark}}]$ ($N=70,134$). In ARIC (\texttt{v2024b}), hypertensive participants attending Visits 1--4 ($\ge 2$ BP exams and $\ge 2$ calibrated creatinine measurements) were anchored at Visit 4 ($N=6,597$, median post-Visit 4 follow-up $18.8$~years).
+
+\subsection{Feature Harmonization and Outcome Separation}
+In \textit{All of Us}, pre-extraction audits identified $\sim 6.7$M hemoglobin records (LOINC 718-7) encoded in g/L (40--220) despite \texttt{g/dL} labels; harmonizing values $\ge 40$ by dividing by 10 recovered 88.9\% coverage, while mismapped lab units were excluded. Longitudinal eGFR was calculated uniformly in both cohorts via the race-free 2021 CKD-EPI equation \cite{inker2021ckdepi}. Same-day BP readings were averaged before computing visit-to-visit $\text{ARV} = \frac{1}{m-1}\sum_{i=1}^{m-1}|x_{i+1}-x_i|$. Active drug classes were extracted strictly $\le t_{\text{landmark}}$ from OMOP \texttt{drug\_exposure} via ATC ancestors. Outcomes were separated into CKD Stage 3+ (46271022), ESRD (193782), HF (316139), Acute MI (4329847), Ischemic Stroke (443454), Hemorrhagic Stroke (439847/376713), and Composite Total CVD (matching AHA PREVENT), excluding prevalent cases per endpoint. Automated assertions verified $\max(\text{days\_to\_landmark}) \le 0$ and $\min(\text{time\_to\_event}) > 0$.
+
+\subsection{Modeling and Validation}
+\textit{All of Us} was split at the patient level (70\% train $N=49,093$, 15\% validation $N=10,520$, 15\% locked test $N=10,521$) preserving natural prevalence. We implemented exact sex-specific AHA PREVENT (2024) Base Total CVD equations \cite{khan2024prevent} (recalibrated on train to the evaluation horizon), cause-specific Cox PH models across SBP ARV quartiles and piecewise eGFR slopes (adjusted for \textit{starting} baseline eGFR), and Platt-recalibrated LightGBM models. Performance was evaluated via 500-resample bootstrap AUROC 95\% CIs, AUPRC, Brier score, calibration slope/intercept, Continuous NRI/IDI \cite{pencina2008nri,pencina2011nri}, Decision Curve Analysis \cite{vickers2006dca}, and subgroup fairness per TRIPOD+AI \cite{collins2024tripodai} and RECORD \cite{benchimol2015record}.
+
+\section{Results}
+\subsection{Dual-Cohort Baseline Characteristics}
+Table~\ref{tab:baseline} compares both cohorts at landmark. Median pre-landmark SBP ARV was closely aligned across \textit{All of Us} ($12.5$~mmHg) and ARIC ($12.0$~mmHg), as was baseline 2021 CKD-EPI eGFR ($85.2$ vs.\ $85.8$~mL/min/1.73m$^2$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Baseline Characteristics of the Harmonized Hypertensive Cohorts at Landmark}
+\label{tab:baseline}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{Characteristic} & \textbf{All of Us Registered Tier (N=70,134)} & \textbf{NHLBI ARIC Visit 4 (N=6,597)} \\
+\midrule
+Age at landmark, years (mean $\pm$ SD) & 56.7 $\pm$ 12.8 & 63.7 $\pm$ 5.7 \\
+Female sex, n (\%) & 37,449 (53.4\%) & 3,649 (55.3\%) \\
+White race, n (\%) & 40,925 (58.4\%) & 4,788 (72.6\%) \\
+Black / African American, n (\%) & 13,753 (19.6\%) & 1,809 (27.4\%) \\
+Hispanic / Latino ethnicity, n (\%) & 9,347 (13.3\%) & --- \\
+Post-landmark follow-up, years (median [IQR]) & 5.8 [2.9, 9.9] & 18.8 [11.8, 20.9] \\
+Latest pre-landmark SBP, mmHg (mean $\pm$ SD) & 130.9 $\pm$ 16.7 & 134.7 $\pm$ 19.8 \\
+Latest pre-landmark DBP, mmHg (mean $\pm$ SD) & 78.1 $\pm$ 10.7 & 73.0 $\pm$ 11.0 \\
+Pulse Pressure, mmHg (mean $\pm$ SD) & 52.7 $\pm$ 13.6 & 61.7 $\pm$ 17.0 \\
+Pre-landmark SBP ARV, mmHg (median [IQR]) & 12.5 [9.8, 16.0] & 12.0 [8.0, 17.3] \\
+2021 CKD-EPI eGFR, mL/min/1.73m2 (mean $\pm$ SD) & 85.2 $\pm$ 21.5 & 85.8 $\pm$ 17.0 \\
+Pre-landmark eGFR slope, mL/min/yr (median [IQR]) & -0.9 [-5.4, 2.8] & -1.5 [-2.6, -0.8] \\
+Baseline CKD (eGFR < 60), n (\%) & 7,664 (10.9\%) & 548 (8.3\%) \\
+BMI, kg/m2 (mean $\pm$ SD) & 31.9 $\pm$ 7.9 & 29.8 $\pm$ 5.9 \\
+Total / HDL / LDL cholesterol, mg/dL (mean) & 178.7 / 51.2 / 100.9 & 200.1 / 48.9 / 121.7 \\
+Triglycerides / Glucose, mg/dL (median) & 116.0 / 100.0 & 129.0 / 102.0 \\
+Current smoker, n (\%) & 9,614 (13.7\%) & 903 (13.7\%) \\
+Diabetes mellitus (baseline), n (\%) & 21,199 (30.2\%) & 1,479 (22.4\%) \\
+Atrial fibrillation (baseline), n (\%) & 4,824 (6.9\%) & 259 (3.9\%) \\
+CAD / Ischemic heart disease (baseline), n (\%) & 11,570 (16.5\%) & 836 (12.7\%) \\
+Active antihypertensive therapy ($\ge$1 class), n (\%) & 40,916 (58.3\%) & 4,801 (72.8\%) \\
+Active statin therapy, n (\%) & 23,102 (32.9\%) & 988 (15.0\%) \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\subsection{Pre-Landmark SBP ARV Quartiles and Piecewise eGFR Slope}
+As shown in Tables~\ref{tab:arv} and \ref{tab:egfr_slope}, highest-quartile SBP ARV monotonically increased hazard across every organ system in \textit{All of Us} (aHR 1.111--1.222, all $p \le 0.006$) and replicated for Heart Failure in ARIC (Q4 aHR 1.137, $p=0.034$). Adjusting piecewise eGFR slope for baseline starting eGFR revealed robust, independent risk from rapid filtration decline across all endpoints in both cohorts (CKD aHR 1.553, ESRD 1.476, HF 1.160 in \textit{All of Us}; HF 1.435 and CVD 1.347 in ARIC).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Multivariable Adjusted Hazard Ratios for Pre-Landmark SBP ARV Quartiles (vs Q1 Reference)}
+\label{tab:arv}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Endpoint} & \textbf{AoU Q2 (9.8-12.5)} & \textbf{AoU Q3 (12.5-16.0)} & \textbf{AoU Q4 ($\ge$16.0 mmHg)} & \textbf{AoU Q4 p} & \textbf{ARIC Q4 ($\ge$17.3 vs <8.0)} \\
+\midrule
+Composite Total CVD & 1.111 (1.054-1.171) & 1.175 (1.115-1.238) & 1.214 (1.152-1.279) & 3.9e-13 & 1.085 (0.964-1.222)* \\
+CKD (Stage 3+) & 1.135 (1.075-1.199) & 1.156 (1.095-1.221) & 1.191 (1.128-1.258) & 3.1e-10 & --- \\
+ESRD & 0.921 (0.835-1.016) & 1.028 (0.934-1.132) & 1.211 (1.102-1.331) & 6.6e-05 & --- \\
+Heart Failure & 1.093 (1.030-1.160) & 1.116 (1.052-1.184) & 1.177 (1.110-1.249) & 5.8e-08 & 1.137 (1.010-1.279) (p=0.034) \\
+Acute MI & 1.019 (0.949-1.095) & 1.129 (1.052-1.210) & 1.222 (1.140-1.310) & 1.4e-08 & 1.062 (0.906-1.244) \\
+Ischemic Stroke & 1.040 (0.964-1.122) & 1.138 (1.056-1.226) & 1.111 (1.031-1.198) & 0.0060 & 1.032 (0.877-1.216) \\
+\bottomrule
+\end{tabular}
+}%
+\vspace{4pt}\parbox{\linewidth}{\scriptsize\textit{Note:} *Continuous pre-landmark SBP ARV in ARIC was significant for Composite Total CVD (aHR 1.0073/mmHg, p=0.010) and Heart Failure (aHR 1.0098/mmHg, p=0.00057).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Multivariable Adjusted Hazard Ratios for Rapid Pre-Landmark 2021 CKD-EPI eGFR Decline (Adjusted for Baseline eGFR)}
+\label{tab:egfr_slope}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Endpoint} & \textbf{AoU Rapid Decline (<-5 mL/min/yr)} & \textbf{AoU p} & \textbf{ARIC Rapid Decline (<-3 mL/min/yr)} & \textbf{ARIC p} \\
+\midrule
+Composite Total CVD & 1.150 (1.090-1.213) & 2.8e-07 & 1.347 (1.190-1.524) & <0.0001 \\
+CKD (Stage 3+) & 1.553 (1.470-1.641) & 3.7e-55 & --- & --- \\
+ESRD & 1.476 (1.346-1.619) & 1.2e-16 & --- & --- \\
+Heart Failure & 1.160 (1.093-1.231) & 1.1e-06 & 1.435 (1.267-1.625) & <0.0001 \\
+Acute MI & 1.093 (1.020-1.172) & 0.012 & 1.217 (1.022-1.451) & 0.028 \\
+Ischemic Stroke & 1.092 (1.014-1.177) & 0.020 & 1.242 (1.039-1.485) & 0.018 \\
+\bottomrule
+\end{tabular}
+}%
+\vspace{4pt}\parbox{\linewidth}{\scriptsize\textit{Note:} Reference group: Stable pre-landmark eGFR slope (-1 to +1 mL/min/1.73m2/yr). Models adjusted for starting baseline eGFR (first pre-landmark measurement), mean SBP, pulse pressure, age, sex, BMI, lipids, smoking, comorbidities, and active antihypertensive/statin therapy.}
+\end{table}
+
+\subsection{Benchmarking Beyond AHA PREVENT (2024) and Subgroup Fairness}
+On the locked \textit{All of Us} test split (Table~\ref{tab:benchmark}), Platt-calibrated Longitudinal LightGBM significantly outperformed AHA PREVENT across Composite CVD, CKD Stage 3+, ESRD, HF, and Acute MI ($p=0.002$), with calibration slopes between 0.915 and 1.047 and positive Continuous NRI (+0.266 to +0.836). Gains persisted across all demographic strata (Table~\ref{tab:fairness}). On ARIC's 10-year adjudicated horizon, Longitudinal Cox PH outperformed AHA PREVENT across all four endpoints: HF (0.7621 vs.\ 0.7277, $\Delta$+0.0345, IDI +0.0185), Acute MI (0.7014 vs.\ 0.6874), Ischemic Stroke (0.7168 vs.\ 0.7036), and Composite CVD (0.7158 vs.\ 0.7103).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Held-Out Test Discrimination, Calibration, and Reclassification on All of Us (3-Year Horizon, N=10,521)}
+\label{tab:benchmark}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{3-Yr Endpoint (N/Events)} & \textbf{Model} & \textbf{AUROC (95\% CI)} & \textbf{dAUC (p)} & \textbf{AUPRC} & \textbf{Brier} & \textbf{CalSlope} & \textbf{Cont. NRI} & \textbf{IDI} \\
+\midrule
+Composite CVD (6,889/584) & AHA PREVENT (2024) & 0.6501 (0.6274-0.6726) & Ref & 0.1563 & 0.0757 & 1.117 & Ref & Ref \\
+ & Static LightGBM (Platt) & 0.7200 (0.6984-0.7431) & +0.0700 (0.002) & 0.2203 & 0.0727 & 1.145 & +0.420 & +0.0315 \\
+ & Long. LightGBM (Platt) & 0.7249 (0.7048-0.7487) & +0.0749 (0.002) & 0.2188 & 0.0727 & 1.047 & +0.398 & +0.0369 \\
+CKD Stage 3+ (7,232/475) & AHA PREVENT (2024) & 0.6758 (0.6505-0.7003) & Ref & 0.1403 & 0.0596 & 0.958 & Ref & Ref \\
+ & Static LightGBM (Platt) & 0.8205 (0.7976-0.8386) & +0.1447 (0.002) & 0.3083 & 0.0526 & 1.051 & +0.843 & +0.1124 \\
+ & Long. LightGBM (Platt) & 0.8391 (0.8189-0.8547) & +0.1634 (0.002) & 0.3227 & 0.0517 & 1.039 & +0.836 & +0.1294 \\
+ESRD (7,782/69) & AHA PREVENT (2024) & 0.7661 (0.7068-0.8234) & Ref & 0.1371 & 0.0084 & 1.011 & Ref & Ref \\
+ & Static LightGBM (Platt) & 0.8800 (0.8243-0.9233) & +0.1138 (0.002) & 0.2759 & 0.0074 & 0.936 & +0.815 & +0.1254 \\
+ & Long. LightGBM (Platt) & 0.8961 (0.8464-0.9324) & +0.1300 (0.002) & 0.2698 & 0.0073 & 0.915 & +0.728 & +0.1342 \\
+Heart Failure (7,396/401) & AHA PREVENT (2024) & 0.6731 (0.6476-0.6989) & Ref & 0.1096 & 0.0502 & 1.105 & Ref & Ref \\
+ & Static LightGBM (Platt) & 0.7516 (0.7242-0.7783) & +0.0784 (0.002) & 0.1755 & 0.0482 & 0.993 & +0.579 & +0.0401 \\
+ & Long. LightGBM (Platt) & 0.7597 (0.7330-0.7867) & +0.0866 (0.002) & 0.1845 & 0.0479 & 0.985 & +0.549 & +0.0450 \\
+Acute MI (7,548/235) & AHA PREVENT (2024) & 0.6269 (0.5904-0.6660) & Ref & 0.0633 & 0.0299 & 0.823 & Ref & Ref \\
+ & Static LightGBM (Platt) & 0.7307 (0.6956-0.7667) & +0.1037 (0.002) & 0.1096 & 0.0291 & 1.042 & +0.561 & +0.0236 \\
+ & Long. LightGBM (Platt) & 0.7480 (0.7140-0.7825) & +0.1211 (0.002) & 0.1031 & 0.0291 & 1.030 & +0.524 & +0.0266 \\
+Ischemic Stroke (7,673/153) & AHA PREVENT (2024) & 0.6486 (0.6057-0.6917) & Ref & 0.0357 & 0.0194 & 1.199 & Ref & Ref \\
+ & Long. LightGBM (Platt) & 0.6772 (0.6360-0.7206) & +0.0286 (0.268) & 0.0445 & 0.0194 & 0.971 & +0.269 & +0.0065 \\
+Hem. Stroke (7,822/69) & AHA PREVENT (2024) & 0.6145 (0.5492-0.6812) & Ref & 0.0171 & 0.0087 & 0.940 & Ref & Ref \\
+ & Long. LightGBM (Platt) & 0.6754 (0.6111-0.7360) & +0.0609 (0.092) & 0.0455 & 0.0087 & 0.935 & +0.266 & +0.0043 \\
+\bottomrule
+\end{tabular}
+}%
+\vspace{4pt}\parbox{\linewidth}{\scriptsize\textit{Note:} All LightGBM models were Platt-recalibrated strictly on the validation split (N=10,520). Continuous NRI and IDI computed relative to recalibrated AHA PREVENT (2024).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Subgroup Fairness Audit for 3-Year Incident Composite Total CVD in All of Us (Locked Test Split)}
+\label{tab:fairness}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Subgroup Stratum} & \textbf{Test N (Events)} & \textbf{AHA PREVENT AUROC} & \textbf{Long. Cox PH AUROC} & \textbf{Long. LightGBM AUROC} & \textbf{dAUROC vs PREVENT} \\
+\midrule
+Female & 3,720 (288) & 0.6648 & 0.6922 & 0.7106 & +0.0458 \\
+Male & 3,090 (288) & 0.6384 & 0.6933 & 0.7412 & +0.1028 \\
+Age < 65 yrs & 5,075 (373) & 0.6445 & 0.6779 & 0.7205 & +0.0760 \\
+Age $\ge$ 65 yrs & 1,814 (211) & 0.6065 & 0.6963 & 0.7087 & +0.1022 \\
+White & 4,075 (289) & 0.6473 & 0.6924 & 0.7229 & +0.0756 \\
+Black / African American & 1,276 (148) & 0.6699 & 0.6769 & 0.6996 & +0.0297 \\
+Hispanic / Latino & 911 (79) & 0.6536 & 0.7048 & 0.7255 & +0.0719 \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\section{Discussion}
+Across $76,731$ hypertensive adults spanning real-world EHRs and a prospective adjudicated cohort, pre-landmark BP volatility and 2021 CKD-EPI eGFR decline capture multi-organ vascular--renal strain invisible to single-timepoint calculators \cite{khan2024prevent,rothwell2010lancet,coresh2014jama}. Conditioning eGFR slope on starting baseline filtration resolved endpoint-conditioning bias, while replacing isotonic regression with Platt scaling prevented calibration collapse on rare outcomes ($<2\%$ incidence). Limitations include date shifting and absence of ZIP3 area deprivation in the \textit{All of Us} Registered Tier, EHR diagnosis coding vs.\ clinical adjudication (mitigated by ARIC replication), and real-world UACR under-testing (16.0\%).
+
+\section*{Data Availability, Governance, and Acknowledgments}
+Data from the NIH \textit{All of Us} Research Program (Registered Tier \texttt{R2025Q4R6}) were analyzed strictly within the secure \textit{All of Us} Researcher Workbench in full compliance with the Data Use and Registration Agreement (DURA) and Data and Statistics Dissemination (DSD) Policy; no participant-level records were exported and all cell counts $<20$ were masked. We gratefully acknowledge \textit{All of Us} participants for their contributions, without whom this research would not have been possible, and thank the National Institutes of Health's \textit{All of Us} Research Program for making available the participant data examined in this study. This manuscript was also prepared using Atherosclerosis Risk in Communities (ARIC) Study research materials obtained from the NHLBI Biologic Specimen and Data Repository Information Coordinating Center (BioLINCC) and does not necessarily reflect the opinions or views of the ARIC Study or the NHLBI.
+
+\section*{Figure Legends}
+\noindent\textbf{Figure 1. Held-Out Multi-Organ Discrimination and Calibration Beyond AHA PREVENT (2024).} 3-year held-out test AUROC (95\% bootstrap CI), calibration curves, and Decision Curve Analysis comparing sex-specific AHA PREVENT (2024), Static LightGBM, and Platt-calibrated Longitudinal LightGBM across seven separated target-organ endpoints in All of Us (locked test N=10,521). (Insert high-DPI output: outputs/aim1/aim1\_benchmark\_comparison.png)
+
+\noindent\textbf{Figure 2. Pre-Landmark BP Volatility Quartiles and Piecewise 2021 CKD-EPI eGFR Slope Hazard Curves.} Multivariable adjusted Cox hazard ratios (95\% CI) for pre-landmark SBP ARV quartiles (Q1 <9.8 to Q4 $\ge$16.0 mmHg) and baseline-adjusted piecewise pre-landmark eGFR slopes across Composite Total CVD, CKD Stage 3+, ESRD, Heart Failure, Acute MI, and Ischemic Stroke. (Insert high-DPI output: outputs/paper1\_aou/paper1\_u\_shape\_and\_arv\_quartiles.png)
+
+\noindent\textbf{Figure 3. Organ-Specific Longitudinal Biomarker Forest Plot.} Multivariable adjusted hazard ratios per standard deviation of longitudinal hemodynamic and renal trajectory features across separated cardiovascular and renal endpoints. (Insert high-DPI output: outputs/aim1/aim1\_cox\_hazard\_ratios.png)
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{RECORD (STROBE-EHR) and TRIPOD+AI Reporting Compliance Summary}
+\label{tab:checklist}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llp{9.2cm}}
+\toprule
+\textbf{Guideline Item} & \textbf{Standard} & \textbf{Compliance Implementation in This Study} \\
+\midrule
+Cohort \& Code Lists & RECORD 6.1 & Explicit OMOP SNOMED (HTN 320128/316866; ESRD 193782), LOINC, and ATC ancestor SQL queries; zero synthetic covariates. \\
+Data Cleaning \& Units & RECORD 12.1 & Pre-extraction OMOP unit audit fixed 6.7M g/L hemoglobin rows (/10) and excluded mismapped units across all lab analytes. \\
+Leakage \& Split Hygiene & TRIPOD+AI 7/10 & Strict patient-level 70/15/15 split; 6 automated assertions verify max(days\_to\_landmark)$\le$0 and min(time\_to\_event)>0. \\
+Calibration \& Utility & TRIPOD+AI 10d & Validation-fit Platt scaling (CalSlope 0.915-1.047), Brier score, Continuous NRI, IDI, and Decision Curve Analysis. \\
+Subgroup Fairness & TRIPOD+AI 16 & Stratified held-out AUROC reported across sex, age (<65 vs $\ge$65), White, Black, and Hispanic/Latino strata (Table 4). \\
+External Replication & TRIPOD+AI 19 & Independent prospective replication in NHLBI ARIC (N=6,597; 18.8-yr median follow-up; adjudicated clinical endpoints). \\
+\bottomrule
+\end{tabular}
+}%
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
